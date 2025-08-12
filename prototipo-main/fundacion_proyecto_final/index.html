@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acceso • Fundación Juntos por la Discapacidad</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6e5a" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Enlace para saltar al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main id="contenido" class="layout">
+    <!-- Panel de marca (izquierda) -->
+    <aside class="brand" role="complementary" aria-label="Información de la Fundación">
+      <div class="brand-inner">
+        <!-- Reemplaza por tu logo si lo tienes -->
+         <header>
+  <img src="img/logo.png" alt="Logo de la Fundación" style="height: 90px; display:block; margin:auto;">
+  <h1>Acceso al Sistema</h1>
+</header>
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo">
+            <circle cx="32" cy="32" r="30" fill="white" opacity=".15"/>
+            <path d="M32 10c8.8 0 16 7.2 16 16 0 6.7-4.1 12.5-9.9 14.8l4.4 12.2H21.5l4.4-12.2C20.1 38.5 16 32.7 16 26c0-8.8 7.2-16 16-16z" fill="white"/>
+          </svg>
+        </div>
+
+        <h1 class="brand-title">Fundación Juntos por la Discapacidad</h1>
+        <p class="brand-text">
+          Plataforma inclusiva para gestionar atención, expedientes y tareas.
+        </p>
+
+        <ul class="brand-bullets" aria-label="Beneficios">
+          <li>Accesible (WCAG 2.2)</li>
+          <li>Segura</li>
+          <li>Responsiva</li>
+        </ul>
+      </div>
+      <div class="shape" aria-hidden="true"></div>
+    </aside>
+
+    <!-- Panel de formulario (derecha) -->
+    <section class="card" aria-labelledby="titulo-form">
+      <header class="card-header">
+        <h2 id="titulo-form">Acceso al sistema</h2>
+        <p id="instrucciones" class="muted">
+          Ingrese credenciales y seleccione su rol. Navegue con Tab/Shift+Tab.
+        </p>
+      </header>
+
+      <!-- Zona de mensajes accesible -->
+      <div id="mensajes" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <form id="loginForm" aria-describedby="instrucciones" novalidate>
+        <!-- Usuario -->
+        <div class="field">
+          <label for="username">Usuario</label>
+          <div class="input-icon">
+            <span class="icon" aria-hidden="true">
+              <!-- Ícono usuario -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+            </span>
+            <input
+              id="username" name="username" type="text"
+              inputmode="text" autocomplete="username"
+              required aria-required="true"
+              aria-describedby="usernameHelp"
+              placeholder="Ej.: admin, personal, voluntario" />
+          </div>
+          <small id="usernameHelp" class="hint">
+            Use su usuario asignado por la Fundación.
+          </small>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="input-icon input-with-action">
+            <span class="icon" aria-hidden="true">
+              <!-- Ícono candado -->
+              <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 1a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-2V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 0 1 6 0v3Z"/></svg>
+            </span>
+            <input
+              id="password" name="password" type="password"
+              autocomplete="current-password"
+              required aria-required="true"
+              aria-describedby="passwordHelp"
+              placeholder="••••••••" />
+            <button type="button" id="togglePass"
+                    class="btn ghost" aria-controls="password" aria-pressed="false">
+              Mostrar
+            </button>
+          </div>
+          <small id="passwordHelp" class="hint">Mínimo 6 caracteres.</small>
+        </div>
+
+        <!-- Rol -->
+        <div class="field">
+          <label for="role">Rol</label>
+          <select id="role" name="role" required aria-required="true" aria-describedby="roleHelp">
+            <option value="admin">Administrador</option>
+            <option value="personal">Personal</option>
+            <option value="voluntario">Voluntario</option>
+          </select>
+          <small id="roleHelp" class="hint">Define los módulos disponibles tras entrar.</small>
+        </div>
+
+        <!-- Recordarme -->
+        <div class="field inline">
+          <input type="checkbox" id="remember" name="remember" />
+          <label for="remember">Recordarme en este dispositivo</label>
+        </div>
+
+        <!-- Acciones -->
+        <div class="actions">
+          <button type="submit" class="btn primary">Ingresar</button>
+          <a class="btn link" href="#" id="olvide">¿Olvidó su contraseña?</a>
+        </div>
+      </form>
+
+      <footer class="card-footer">
+        <p class="tiny muted">© <span id="anio"></span> Fundación Juntos por la Discapacidad</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/login.js" defer></script>
+  <script>
+    document.getElementById('anio').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

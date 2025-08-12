@@ -1,0 +1,70 @@
+<section aria-labelledby="titulo-ece">
+  <nav><a href="dashboard-admin.html">Volver al Dashboard</a></nav>
+  <h2 id="titulo-ece">Expediente Clínico Electrónico (ECE)</h2>
+
+  <form id="form-expedientes" aria-describedby="ayuda-ece" novalidate>
+    <p id="ayuda-ece" class="hint">
+      Complete los campos obligatorios y presione “Guardar expediente”.
+    </p>
+    <link rel="stylesheet" href="css/expedientes.css" />
+
+    <div class="grid">
+      <div class="field">
+        <label for="paciente">Paciente</label>
+        <input id="paciente" name="paciente" type="text" required aria-required="true" />
+      </div>
+
+      <div class="field">
+        <label for="documento">Documento (DNI/ID)</label>
+        <input id="documento" name="documento" type="text" required aria-required="true" />
+      </div>
+
+      <div class="field">
+        <label for="fecha">Fecha de atención</label>
+        <input id="fecha" name="fecha" type="date" required aria-required="true" />
+      </div>
+
+      <div class="field">
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado" required aria-required="true">
+          <option value="En curso">En curso</option>
+          <option value="Alta">Alta</option>
+          <option value="Derivado">Derivado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="diagnostico">Diagnóstico / Motivo</label>
+      <textarea id="diagnostico" name="diagnostico" rows="3" required aria-required="true"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Guardar expediente</button>
+      <button type="button" id="exportarCsv" class="btn ghost">Exportar CSV</button>
+      <button type="button" id="limpiarTodo" class="btn ghost">Borrar todo</button>
+    </div>
+
+    <div id="mensaje-ece" class="hint" aria-live="polite" aria-atomic="true"></div>
+  </form>
+
+  <div class="table-tools">
+    <label class="sr-only" for="buscar">Buscar</label>
+    <input id="buscar" type="search" placeholder="Buscar por paciente, documento, diagnóstico o estado…" />
+  </div>
+
+  <table class="styled-table" aria-label="Listado de expedientes">
+    <thead>
+      <tr>
+        <th>N.º ECE</th>
+        <th>Paciente</th>
+        <th>Documento</th>
+        <th>Fecha</th>
+        <th>Diagnóstico</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaExpedientes"></tbody>
+  </table>
+</section>

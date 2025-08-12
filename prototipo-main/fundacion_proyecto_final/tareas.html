@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Módulo de Tareas</title>
+  <meta name="color-scheme" content="light dark"/>
+  <link rel="stylesheet" href="css/modules.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap">
+      <h1>Módulo de Tareas</h1>
+      <nav aria-label="Principal">
+        <a class="btn ghost" href="dashboard-admin.html">← Volver al Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="container">
+    <!-- Formulario -->
+    <section class="card" aria-labelledby="titulo-form">
+      <header class="card-header">
+        <h2 id="titulo-form">Crear / asignar tarea</h2>
+        <p class="hint">Complete los campos y presione “Guardar”. Todos son obligatorios.</p>
+      </header>
+
+      <div class="card-body">
+        <form id="form-tareas" novalidate aria-describedby="ayuda-form">
+          <p id="ayuda-form" class="sr-only">Use Tab para navegar. Campos obligatorios marcados.</p>
+
+          <div class="grid">
+            <div class="field">
+              <label for="nombre">Título de la tarea</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej.: Llamar a proveedor de insumos" required aria-required="true">
+            </div>
+
+            <div class="field">
+              <label for="responsable">Responsable</label>
+              <input type="text" id="responsable" name="responsable" placeholder="Nombre y Apellido" required aria-required="true">
+            </div>
+
+            <div class="field">
+              <label for="prioridad">Prioridad</label>
+              <select id="prioridad" name="prioridad" required aria-required="true">
+                <option value="Alta">Alta</option>
+                <option value="Media" selected>Media</option>
+                <option value="Baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fecha">Fecha límite</label>
+              <input type="date" id="fecha" name="fecha" required aria-required="true">
+            </div>
+
+            <div class="field field--span2">
+              <label for="detalle">Detalle</label>
+              <textarea id="detalle" name="detalle" rows="2" placeholder="Notas, referencias, indicaciones…" required aria-required="true"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="estado">Estado</label>
+              <select id="estado" name="estado" required aria-required="true">
+                <option value="Pendiente" selected>Pendiente</option>
+                <option value="En progreso">En progreso</option>
+                <option value="Hecha">Hecha</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="msg" class="hint" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Guardar</button>
+            <button type="button" id="limpiar" class="btn ghost">Limpiar</button>
+            <button type="button" id="exportar" class="btn ghost">Exportar CSV</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Filtros y totales -->
+    <section class="toolbar card" aria-labelledby="titulo-filtros">
+      <div class="card-body toolbar-body">
+        <h2 id="titulo-filtros" class="sr-only">Filtros y totales</h2>
+        <div class="table-tools">
+          <label class="sr-only" for="buscar">Buscar</label>
+          <input id="buscar" type="search" placeholder="Buscar por título, responsable o detalle…" />
+        </div>
+
+        <div class="actions" style="margin:0">
+          <label class="sr-only" for="f-estado">Filtrar por estado</label>
+          <select id="f-estado" title="Filtrar por estado">
+            <option value="">Estado: todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En progreso">En progreso</option>
+            <option value="Hecha">Hecha</option>
+          </select>
+
+          <label class="sr-only" for="f-prioridad">Filtrar por prioridad</label>
+          <select id="f-prioridad" title="Filtrar por prioridad">
+            <option value="">Prioridad: todas</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+
+        <div class="totales" aria-live="polite">
+          <div><span class="muted">Total:</span> <strong id="t-total">0</strong></div>
+          <div><span class="muted">Pendientes:</span> <strong id="t-pend">0</strong></div>
+          <div><span class="muted">Vencidas:</span> <strong id="t-venc">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla -->
+    <section class="card" aria-labelledby="titulo-lista">
+      <header class="card-header">
+        <h2 id="titulo-lista">Tareas registradas</h2>
+      </header>
+
+      <div class="table-wrap">
+        <table class="styled-table" aria-label="Tabla de tareas">
+          <thead>
+            <tr>
+              <th>Tarea</th>
+              <th>Responsable</th>
+              <th>Prioridad</th>
+              <th>Fecha límite</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaDatos">
+            <tr><td colspan="6" class="table-empty">Sin registros</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/tareas.js" defer></script>
+</body>
+</html>

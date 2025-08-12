@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - Administrador</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" role="banner">
+    <img src="img/logo.png" alt="Logo de la Fundación Juntos por la Discapacidad" style="height: 60px;">
+    <div class="wrap">
+      <h1 class="title">Panel de Administrador</h1>
+
+      <nav class="top-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Cerrar sesión</a></li>
+          <li><button id="themeToggle" class="btn ghost" type="button" aria-pressed="false" aria-label="Cambiar tema">🌓</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <nav class="tabs" aria-label="Módulos">
+      <ul>
+        <li><a href="operaciones.html">Operaciones</a></li>
+        <li><a href="administrativo.html">Administrativo</a></li>
+        <li><a href="expedientes.html">Expedientes</a></li>
+        <li><a href="tareas.html">Tareas</a></li>
+        <li><a href="facturacion.html">Facturación</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container" role="main">
+    <section aria-labelledby="bienvenida" class="card">
+      <header class="card-header">
+        <h2 id="bienvenida">Bienvenido/a</h2>
+        <p class="hint">Seleccione un módulo para comenzar. Puede navegar con Tab y activar con Enter o Espacio.</p>
+      </header>
+      <div class="card-body">
+        <div class="grid-cards">
+          <!-- Tarjeta Operaciones -->
+          <article class="mod-card" tabindex="0" role="link" aria-label="Abrir módulo Operaciones" data-href="operaciones.html">
+            <header>
+              <div class="icon" aria-hidden="true">🏥</div>
+              <h3>Operaciones</h3>
+            </header>
+            <p class="muted">Gestión de camas, quirófanos y recursos críticos.</p>
+            <a class="btn primary" href="operaciones.html">Entrar</a>
+          </article>
+
+          <!-- Tarjeta Administrativo -->
+          <article class="mod-card" tabindex="0" role="link" aria-label="Abrir módulo Administrativo" data-href="administrativo.html">
+            <header>
+              <div class="icon" aria-hidden="true">🗂️</div>
+              <h3>Administrativo</h3>
+            </header>
+            <p class="muted">Citas, registros y coordinación de atención.</p>
+            <a class="btn primary" href="administrativo.html">Entrar</a>
+          </article>
+
+          <!-- Tarjeta Expedientes -->
+          <article class="mod-card" tabindex="0" role="link" aria-label="Abrir módulo Expedientes" data-href="expedientes.html">
+            <header>
+              <div class="icon" aria-hidden="true">📄</div>
+              <h3>Expedientes</h3>
+            </header>
+            <p class="muted">Historia clínica digital, diagnósticos y evolución.</p>
+            <a class="btn primary" href="expedientes.html">Entrar</a>
+          </article>
+
+          <!-- Tarjeta Tareas -->
+          <article class="mod-card" tabindex="0" role="link" aria-label="Abrir módulo Tareas" data-href="tareas.html">
+            <header>
+              <div class="icon" aria-hidden="true">✅</div>
+              <h3>Tareas</h3>
+            </header>
+            <p class="muted">Asignación, prioridades y seguimiento en tiempo real.</p>
+            <a class="btn primary" href="tareas.html">Entrar</a>
+          </article>
+
+          <!-- Tarjeta Facturación -->
+          <article class="mod-card" tabindex="0" role="link" aria-label="Abrir módulo Facturación" data-href="facturacion.html">
+            <header>
+              <div class="icon" aria-hidden="true">💳</div>
+              <h3>Facturación</h3>
+            </header>
+            <p class="muted">Cobros, seguros y reportes financieros.</p>
+            <a class="btn primary" href="facturacion.html">Entrar</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <small class="muted">© Fundación Juntos por la Discapacidad</small>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Toggle de tema (persistente) ----
+    (function() {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme'); // 'light' | 'dark' | null
+
+      const set = (mode) => {
+        root.dataset.theme = mode; // 'light' | 'dark' | 'auto'
+        btn.setAttribute('aria-pressed', mode === 'dark');
+        localStorage.setItem('theme', mode);
+      };
+
+      // Estado inicial
+      if (saved === 'light' || saved === 'dark') set(saved);
+      else set('auto');
+
+      btn.addEventListener('click', () => {
+        const current = root.dataset.theme;
+        if (current === 'light') set('dark');
+        else if (current === 'dark') set('light');
+        else {
+          // 'auto' -> escoger según prefers-color-scheme
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          set(prefersDark ? 'light' : 'dark');
+        }
+      });
+    })();
+
+    // ---- Accesibilidad: activar tarjetas con Enter/Espacio ----
+    document.querySelectorAll('.mod-card').forEach(card => {
+      const go = () => location.href = card.dataset.href;
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+  </script>
+</body>
+</html>

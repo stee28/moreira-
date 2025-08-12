@@ -1,0 +1,58 @@
+<div class="container">
+  <section class="card" aria-labelledby="titulo-admin">
+    <header class="card-header">
+      <h2 id="titulo-admin">Gestión Administrativa</h2>
+      <p class="hint">Complete los campos y presione “Guardar”.</p>
+    </header>
+    <link rel="stylesheet" href="css/admin.css" />
+
+    <div class="card-body">
+      <form id="form-administrativo" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="nombre">Nombre del paciente</label>
+            <input type="text" id="nombre" name="nombre" required />
+          </div>
+          <div class="field">
+            <label for="detalle">Detalle de atención</label>
+            <input type="text" id="detalle" name="detalle" required />
+          </div>
+        </div>
+
+        <div id="mensaje-adm" class="hint" aria-live="polite" aria-atomic="true"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <button type="button" class="btn ghost" id="limpiar">Limpiar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toolbar">
+      <strong>Registros</strong>
+      <div class="table-tools" style="flex:1">
+        <label class="sr-only" for="buscar">Buscar</label>
+        <input id="buscar" type="search" placeholder="Buscar por nombre o detalle…" />
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="styled-table" aria-label="Listado administrativo">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Detalle</th>
+          </tr>
+        </thead>
+        <tbody id="tablaDatos">
+          <!-- Si vacío, inserta: -->
+          <!-- <tr><td colspan="2" class="table-empty">Sin registros</td></tr> -->
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="card-footer">
+      <span class="muted">© Fundación Juntos por la Discapacidad</span>
+    </footer>
+  </section>
+</div>

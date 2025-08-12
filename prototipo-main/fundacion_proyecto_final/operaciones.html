@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Módulo de Operaciones</title>
+  <link rel="stylesheet" href="css/operaciones.css" />
+</head>
+<body>
+  <header>
+    <h1>Módulo de Operaciones</h1>
+    <nav>
+      <a href="dashboard-admin.html">← Volver al Panel</a>
+    </nav>
+  </header>
+
+  <main>
+    <form id="form-operaciones" aria-label="Formulario de Operaciones">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" required placeholder="Ingrese el nombre">
+
+      <label for="detalle">Detalle</label>
+      <input id="detalle" name="detalle" type="text" required placeholder="Detalle de operación">
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Guardar</button>
+        <button type="button" class="btn ghost" onclick="document.getElementById('form-operaciones').reset()">Limpiar</button>
+      </div>
+    </form>
+
+    <div id="mensaje-operaciones" aria-live="polite" class="hint" style="margin:.5rem 0;"></div>
+
+    <section class="card">
+      <div class="card-body toolbar-body">
+        <label class="sr-only" for="buscar-operaciones">Buscar</label>
+        <input id="buscar-operaciones" type="search" placeholder="Buscar…">
+        <button id="exportar-operaciones" class="btn ghost" type="button">Exportar CSV</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="ops-lista" class="card">
+      <header class="card-header">
+        <h2 id="ops-lista">Registros</h2>
+      </header>
+      <div class="table-wrap">
+        <table class="styled-table" aria-label="Tabla de operaciones">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Detalle</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaDatos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Fundación Juntos por la Discapacidad © 2025</p>
+  </footer>
+
+  <script src="js/operaciones.js"></script>
+</body>
+</html>

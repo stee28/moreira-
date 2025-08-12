@@ -1,0 +1,133 @@
+
+:root {
+  --primary: #004080;
+  --border: #ddd;
+  --accent: #0066cc;
+  --radius: 0.5rem;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f8;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+h1, h2 {
+  color: var(--primary);
+}
+
+input, select, textarea, button {
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+button:hover {
+  background-color: #0052a3;
+}
+
+.btn.ghost {
+  background-color: #eee;
+  color: #333;
+}
+
+.btn.ghost:hover {
+  background-color: #ddd;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.styled-table th, .styled-table td {
+  border: 1px solid var(--border);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.styled-table th {
+  background: var(--primary);
+  color: #fff;
+}
+
+.styled-table tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.table-tools {
+  margin: 1rem 0;
+}
+
+.table-tools input[type="search"] {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.hint {
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.muted {
+  color: #888;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}

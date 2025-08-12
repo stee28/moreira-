@@ -1,0 +1,211 @@
+/* ========= Variables y reset accesible ========= */
+:root{
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #0f172a;             /* azul grisáceo muy oscuro (alto contraste) */
+  --muted: #5b6b82;
+  --primary: #0a6e5a;          /* verde institucional */
+  --primary-2: #118a72;
+  --accent: #1e88e5;           /* para foco */
+  --border: #e2e8f0;
+  --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1216;
+    --surface:#151a21;
+    --text:#e8eef8;
+    --muted:#9fb0c7;
+    --primary:#20b29a;
+    --primary-2:#12a089;
+    --accent:#64b5f6;
+    --border:#283244;
+    --shadow: 0 12px 36px rgba(0,0,0,.45);
+  }
+}
+
+*{box-sizing:border-box}
+html:focus-within{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ========= Accesibilidad: skip link y foco ========= */
+.skip-link{
+  position:absolute; left:-9999px; top:auto;
+  background:#fff; color:#000; border:2px solid var(--accent);
+  padding:.5rem 1rem; border-radius:.5rem; z-index:1000;
+}
+.skip-link:focus{ left:1rem; top:1rem; }
+
+:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+@supports not selector(:focus-visible){
+  :focus{ outline:3px solid var(--accent); outline-offset:2px; }
+}
+
+/* ========= Layout principal ========= */
+.layout{
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+@media (max-width: 960px){
+  .layout{ grid-template-columns: 1fr; }
+}
+
+/* ========= Panel de marca ========= */
+.brand{
+  position: relative;
+   text-align: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  overflow: hidden;
+}
+
+.brand-inner{
+  .brand-inner{
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+}
+.logo{
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem auto;
+}
+.brand-title{
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin: .25rem 0 0.25rem;
+  letter-spacing:.2px;
+}
+.brand-text{ margin-top:0; opacity:.95 }
+.brand-bullets{
+   margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.brand-bullets li{ margin:.25rem 0 }
+
+/* Forma decorativa */
+.shape{
+  position:absolute; inset:auto -12vw -12vw auto; width:40vw; height:40vw;
+  min-width:380px; min-height:380px; border-radius:60% 40% 55% 45%;
+  background: radial-gradient(ellipse at top left, rgba(255,255,255,.25), rgba(255,255,255,0));
+  filter: blur(6px);
+  transform: rotate(12deg);
+  pointer-events:none;
+}
+
+/* ========= Tarjeta de formulario ========= */
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: clamp(1rem, 4vw, 3rem);
+  box-shadow: var(--shadow);
+  display:flex; flex-direction:column;
+}
+.card-header{ padding: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.25rem); border-bottom:1px solid var(--border) }
+.card-footer{ padding: 0 clamp(1.25rem, 3vw, 2.25rem) 1.5rem }
+.card h2{ margin:.25rem 0 .25rem }
+.muted{ color: var(--muted) }
+.tiny{ font-size:.875rem }
+
+/* ========= Formulario ========= */
+form{ padding: 0 clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2rem); }
+
+.field{ margin-block: .75rem }
+.field.inline{ display:flex; align-items:center; gap:.5rem }
+
+label{ display:block; font-weight:600; margin-bottom:.35rem }
+
+.input-icon{
+  position: relative;
+}
+.input-icon .icon{
+  position:absolute; inset:0 auto 0 .75rem; display:grid; place-items:center;
+  color:#7a8aa0; pointer-events:none;
+}
+.input-icon input{
+  padding-left: 2.5rem;
+}
+
+input, select, button{
+  width:100%;
+  font-size:1rem;
+  border-radius: .75rem;
+  border:1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: .9rem 1rem;
+}
+input::placeholder{ color: color-mix(in srgb, var(--muted) 60%, transparent); }
+
+.input-with-action{
+  display:grid; grid-template-columns: 1fr auto; gap:.5rem; align-items:center;
+}
+.input-with-action input{ margin:0 } /* grid gestiona la altura */
+
+.hint{ display:block; margin-top:.35rem; color: var(--muted) }
+
+/* Estados de error accesibles */
+[aria-invalid="true"]{ border-color: #b00020; }
+[role="alert"]{ color:#b00020; margin:.5rem 0 }
+
+/* ========= Botones ========= */
+.btn{ 
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:.75rem; border:1px solid transparent; cursor:pointer;
+  min-height:44px; padding:.85rem 1rem; font-weight:600;
+  transition: transform .04s ease, background-color .2s ease, border-color .2s ease;
+}
+.btn:active{ transform: translateY(1px) }
+
+.btn.primary{ background: var(--primary); color:#fff; }
+.btn.primary:hover, .btn.primary:focus-visible{ background: var(--primary-2); }
+
+.btn.ghost{
+  background: transparent; color: var(--text);
+  border-color: var(--border);
+}
+.btn.ghost:hover, .btn.ghost:focus-visible{ border-color: var(--muted) }
+
+.btn.link{
+  background: transparent; color: var(--primary);
+  padding: .75rem 0; border:0;
+  text-decoration: underline;
+}
+
+.actions{ display:flex; gap:.75rem; align-items:center; margin-top: .25rem; }
+@media (max-width: 520px){
+  .actions{ flex-direction:column; align-items:stretch }
+}
+
+/* ========= Utilidades ========= */
+.sr-only{
+  position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* Reducir movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
